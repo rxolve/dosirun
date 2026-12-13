@@ -1,8 +1,8 @@
-# Alljido Seoul
+# Dosirun: Seoul
 
 A diorama of Seoul. A miniature of the whole city, about 700,000 buildings, with every subway train that is running right now moving across it.
 
-**https://alljido.select1.app**
+**https://dosirun.select1.app**
 
 [한국어](README.ko.md)
 
@@ -10,7 +10,7 @@ A diorama of Seoul. A miniature of the whole city, about 700,000 buildings, with
 
 ## What it does
 
-- Drag to move, pinch or scroll to zoom, and turn the map to look from four directions.
+- Drag to move, and pinch or scroll to zoom.
 - Every train on the map is a train running in Seoul at this moment. Tap one to see its destination and next stop.
 - Search for a station by its Korean or English name.
 - The map opens at your location if you allow it and you are in Seoul. The location stays on your device.
