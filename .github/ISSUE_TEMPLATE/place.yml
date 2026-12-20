@@ -2,11 +2,21 @@ name: A place or landmark is wrong or missing
 description: A wrong name, a name in the wrong spot, a missing landmark, or one that does not look like itself
 labels: [map]
 body:
+  - type: dropdown
+    id: city
+    attributes:
+      label: Which city?
+      options:
+        - Seoul
+        - London
+        - New York City
+    validations:
+      required: true
   - type: input
     id: where
     attributes:
       label: Which place?
-      description: Its name, and a link to the map there if you can (the Share button copies one)
+      description: Its name, and the nearest station if you know it
     validations:
       required: true
   - type: textarea

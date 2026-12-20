@@ -8,6 +8,14 @@ The data is available under the [Open Database License 1.0](https://opendatacomm
 
 Every file is JSON compressed with gzip. Read one with `gunzip -k data/seoul/buildings.json.gz`, or open it directly (`zcat`, Python's `gzip.open`).
 
+The buildings are the large files: about 28 MB for Seoul, 41 MB for London and 37 MB for New York, and 85, 133 and 121 MB as JSON. The other files of a city are 4 to 15 MB together. To get one file without cloning the repository:
+
+```sh
+curl -LO https://github.com/rxolve/dosirun/raw/main/data/seoul/buildings.json.gz
+```
+
+To get every file without the history, `git clone --depth 1 https://github.com/rxolve/dosirun.git` (about 130 MB).
+
 | File | What it holds | Seoul | London | New York |
 |---|---|---|---|---|
 | `buildings.json.gz` | Every building: outline, height, floors, use | 695,313 | 1,202,234 | 1,083,362 |
@@ -87,7 +95,7 @@ Rings and lines are flat lists, `[x0, y0, x1, y1, ...]`, and a ring ends where i
 
 ## around.json (Seoul)
 
-The ground outside Seoul that the subway network reaches, in a box around its track. `polys` holds `water` (the sea, rivers, lakes), `flat` (tidal flats), `paved` (the runways, taxiways and aprons of Incheon International Airport) and `hall` (its terminals). `lines.road` holds motorways and trunk roads. `names` holds `[x, y, Korean name, English name]`. Nothing inside the city boundary is kept.
+The ground outside Seoul that the subway network reaches, in a box around its track. `polys` holds `water` (the sea, rivers, lakes), `flat` (tidal flats), `paved` (the runways, taxiways and aprons of Incheon International Airport) and `hall` (its terminals). `lines.road` holds motorways and trunk roads. `names` holds `[x, y, Korean name, English name]`. `box` is the rectangle the file covers, as `[x0, y0, x1, y1]`. Nothing inside the city boundary is kept.
 
 ## places.json
 
@@ -110,11 +118,11 @@ The streets the runner of the game takes, as a graph, and the houses the runner 
 
 ## network.json (Seoul, London)
 
-- `lines`: each line's name, color, speed (m/s), and the length (m) and cars of its usual train.
+- `lines`: each line's name, color, speed (m/s), and the length (m) and cars of its usual train. `dep` is 1 on a line whose live feed reports a train leaving a station as well as arriving at it.
 - `stations`: `[x, y, Korean name, line, English name]` by station id.
 - `edges`: the track between two stations, from the smaller id to the larger, as a line.
 - `next`: for each line and direction, the next stations of each station.
-- Seoul's also has `en` (the English names of stations outside Seoul) and `express` (the stations where express trains stop). London's has `via` (where a line branches, the next stations of a station by the station before it) and `runs` (the orders of stations the trains of each line call at).
+- Seoul's also has `en` (the English names of stations outside Seoul), `express` (the stations where express trains stop) and `batch` (the stations where the time in the live feed is when its list was made, not when the train arrived). London's has `via` (where a line branches, the next stations of a station by the station before it) and `runs` (the orders of stations the trains of each line call at).
 - The Korean station names of London are this project's own.
 
 ## Sources

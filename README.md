@@ -39,6 +39,8 @@ Train positions are estimates. The public feeds report when trains arrive at sta
 
 The cities as they are built are in [data/](data/README.md): every building with the height the map draws, the ground, the places the map names, the streets of the game, and the subway networks of Seoul and London. They are available under the Open Database License.
 
+The files are generated, so pull requests that edit them are not merged. To correct the map, open an issue, or fix it in OpenStreetMap, where most of it comes from.
+
 ## Reports and requests
 
 This repository is where reports and requests are collected. [Open an issue](https://github.com/rxolve/dosirun/issues/new/choose) for any of these:

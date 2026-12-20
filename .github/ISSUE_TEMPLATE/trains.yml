@@ -2,6 +2,16 @@ name: A train is in the wrong place
 description: A train where no train can be, a train that does not move, or a line with no trains
 labels: [trains]
 body:
+  - type: dropdown
+    id: city
+    attributes:
+      label: Which city?
+      options:
+        - Seoul
+        - London
+        - New York City
+    validations:
+      required: true
   - type: input
     id: line
     attributes:
@@ -11,7 +21,8 @@ body:
   - type: input
     id: when
     attributes:
-      label: When did you see it? (Korean time if you can)
+      label: When did you see it?
+      description: The date and the time in that city, for example 20 December, 08:40
     validations:
       required: true
   - type: textarea
