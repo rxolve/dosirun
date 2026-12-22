@@ -21,7 +21,7 @@ To get every file without the history, `git clone --depth 1 https://github.com/r
 | `buildings.json.gz` | Every building: outline, height, floors, use | 695,313 | 1,202,234 | 1,083,362 |
 | `ground.json.gz` | The city boundary, water, forests, parks, rock, roads, railways, streams | ✓ | ✓ | ✓ |
 | `detail.json.gz` | Crosswalks, trees, historic sites, open ground, bridges | ✓ | | |
-| `around.json.gz` | The ground outside the city that the subway reaches: sea, tidal flats, the airport, motorways | ✓ | | |
+| `around.json.gz` | The ground outside the city: sea, rivers, tidal flats, an airport, motorways | ✓ | | ✓ |
 | `places.json.gz` | The places the map names and finds by name, in Korean and English | ✓ | ✓ | ✓ |
 | `walk.json.gz` | The streets the runner of the game takes, and the houses to hide in | ✓ | ✓ | ✓ |
 | `network.json.gz` | Subway lines, stations and the track between them | ✓ | ✓ | |
@@ -93,9 +93,9 @@ Rings and lines are flat lists, `[x0, y0, x1, y1, ...]`, and a ring ends where i
 - `open`: open ground of 300 m² or more without trees (lawns, pitches, playgrounds, golf courses), as polygons.
 - `bridge`: road (kind 0) and railway (kind 1) bridges over water, as `[kind, width, s0, s1, length, line, name]`. Ways joined end to end form one bridge of `length`, and this way runs from `s0` to `s1` along it.
 
-## around.json (Seoul)
+## around.json (Seoul and New York)
 
-The ground outside Seoul that the subway network reaches, in a box around its track. `polys` holds `water` (the sea, rivers, lakes), `flat` (tidal flats), `paved` (the runways, taxiways and aprons of Incheon International Airport) and `hall` (its terminals). `lines.road` holds motorways and trunk roads. `names` holds `[x, y, Korean name, English name]`. `box` is the rectangle the file covers, as `[x0, y0, x1, y1]`. Nothing inside the city boundary is kept.
+The ground outside the city, in a box around the track of its subway. `polys` holds `water` (the sea, rivers, lakes), `flat` (tidal flats), `paved` (the runways, taxiways and aprons of an international airport: Incheon for Seoul, Newark Liberty for New York) and `hall` (its terminals). `lines.road` holds motorways and trunk roads. `names` holds `[x, y, Korean name, English name]`. `box` is the rectangle the file covers, as `[x0, y0, x1, y1]`. Nothing inside the city boundary is kept, except that New York's water reaches 25 m into the city where the boundary runs through open water. The water of New York also leaves out the ground hidden behind a few buildings at the edge of the city, because the map draws it over them.
 
 ## places.json
 
@@ -129,7 +129,7 @@ The streets the runner of the game takes, as a graph, and the houses the runner 
 
 | Data | Source | Terms | Date |
 |---|---|---|---|
-| Ground, places and streets of every city, buildings of London and New York, the subway track of Seoul and London | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | ODbL 1.0 | Extracts of 2026-12-07 (South Korea), 2026-12-13 (Greater London), 2026-12-16 (New York State) |
+| Ground, places and streets of every city, buildings of London and New York, the subway track of Seoul and London | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | ODbL 1.0 | Extracts of 2026-12-07 (South Korea), 2026-12-13 (Greater London), 2026-12-16 (New York State and, for the ground outside New York City, New Jersey) |
 | Seoul's buildings | Ministry of Land, Infrastructure and Transport, [GIS building data](https://www.data.go.kr/data/15083092/fileData.do) (국토교통부 GIS건물통합정보) | [KOGL Type 1](https://www.kogl.or.kr/info/licenseType1.do) (attribution) | 2026-11-09 |
 | Seoul's station names and the next stations of its lines | Seoul Open Data Plaza, [real-time subway arrivals](https://data.seoul.go.kr/dataList/OA-15799/A/1/datasetView.do) (서울 열린데이터광장) | No restriction | 2026-12-08 to 12-09 |
 | London's building heights (`lidar`) | © Environment Agency copyright and/or database right 2022. All rights reserved. | [Open Government Licence 3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | 2022 survey |
